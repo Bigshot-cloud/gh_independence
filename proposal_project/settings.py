@@ -3,7 +3,8 @@ from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
-SECRET_KEY = 'DdhhEkjNpGmlHiC4fWKryxAE83CjE8zgYvMDGbfQxovi3dct_SjFCg56cXa2cKnmnX0'  
+SECRET_KEY = 'django-insecure-your-secret-key-here'  # Change this!
+
 # Set DEBUG to False for production
 DEBUG = False
 
@@ -92,7 +93,7 @@ MEDIA_ROOT = os.path.join(BASE_DIR, 'media')
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
 # Security settings for production
-CSRF_TRUSTED_ORIGINS = ['https://yourusername.pythonanywhere.com']
+CSRF_TRUSTED_ORIGINS = ['https://MrrShot.pythonanywhere.com']
 
 # Email settings (for notifications)
 EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
@@ -107,8 +108,8 @@ YOUR_EMAIL = 'arhinshadrack33@gmail.com'  # Replace
 
 TWILIO_ACCOUNT_SID = os.environ.get('TWILIO_ACCOUNT_SID', '')
 TWILIO_AUTH_TOKEN = os.environ.get('TWILIO_AUTH_TOKEN', '')
-TWILIO_WHATSAPP_NUMBER = os.environ.get('TWILIO_WHATSAPP_NUMBER', '')
-YOUR_WHATSAPP_NUMBER = os.environ.get('YOUR_WHATSAPP_NUMBER', '')
+TWILIO_WHATSAPP_NUMBER = os.environ.get('whatsapp:+14155238886', '')
+YOUR_WHATSAPP_NUMBER = os.environ.get('whatsapp:+233505416669', '')
 
 # Telegram (optional)
 TELEGRAM_BOT_TOKEN = 'your_bot_token'
