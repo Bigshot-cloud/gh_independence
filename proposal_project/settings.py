@@ -3,14 +3,13 @@ from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 
-SECRET_KEY = 'django-insecure-your-secret-key-here'  # Change this!
-
+SECRET_KEY = 'DdhhEkjNpGmlHiC4fWKryxAE83CjE8zgYvMDGbfQxovi3dct_SjFCg56cXa2cKnmnX0'  
 # Set DEBUG to False for production
 DEBUG = False
 
 # Add your PythonAnywhere domain
 ALLOWED_HOSTS = [
-    'yourusername.pythonanywhere.com',
+    'MrrShot.pythonanywhere.com',
     'localhost',
     '127.0.0.1'
 ]
