@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ghana Independence Day Special ❤️</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/animation.css' %}">
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body class="{{ animation_style }}-mode">
+    <!-- Ghana Flag Animation -->
+    <div class="flag-container">
+        <div class="flag ghana-flag">
+            <div class="red"></div>
+            <div class="gold">
+                <div class="black-star">⭐</div>
+            </div>
+            <div class="green"></div>
+        </div>
+    </div>
+
+    <!-- Fireworks Canvas (Red, Gold, Green colors) -->
+    <canvas id="fireworks"></canvas>
+
+    <!-- Kente Pattern Background -->
+    <div class="kente-pattern"></div>
+
+    <!-- Main Content -->
+    <div class="content">
+        <h1 class="glitch" data-text="Happy Ghana Independence Day!">Happy Ghana Independence Day! 🇬🇭</h1>
+        <h2 class="date">March 6th</h2>
+        
+        <!-- 3D Rotating Heart with Black Star -->
+        <div class="heart-container">
+            <div class="heart-3d">
+                <div class="heart"></div>
+            </div>
+            <div class="black-star-heart">⭐</div>
+        </div>
+
+        <!-- Proposal Message with Ghanaian Pride -->
+        <div class="proposal-message" id="proposalMessage" data-style="{{ animation_style }}">
+        <p class="typing-effect">My Dear <span class="crush-name">{{ crush_name }}</span>,</p>
+        <p class="fade-in">On this special day, March 6th...</p>
+        <p class="fade-in">As we celebrate Ghana's freedom...</p>
+        <p class="fade-in">I want to free my heart and tell you...</p>
+        <p class="special-line">{{ personal_message|linebreaksbr }}</p>
+</div>
+
+        <!-- Traditional Ghanaian Symbols Animation -->
+        <div class="ghanaian-symbols">
+            <div class="cocoa-pod"></div>
+            <div class="eagle"></div>
+            <div class="drum"></div>
+        </div>
+
+        <!-- Response Buttons with Ghana Colors -->
+        <div class="response-buttons">
+            <button class="btn-yes" onclick="handleResponse('yes')">
+                <span>❤️ Yɛɛ! (Yes!)</span>
+                <div class="sparkle"></div>
+            </button>
+            <button class="btn-no" onclick="handleResponse('no')">
+                <span>🤔 Dabi (Maybe?)</span>
+                <div class="confetti"></div>
+            </button>
+        </div>
+
+        <!-- Custom message section -->
+<div class="message-form">
+    <textarea id="crushMessage" placeholder="Type a message to send to me..." rows="3"></textarea>
+    <button class="btn-send" onclick="sendMessage()">Send Message 📨</button>
+</div>
+
+        <!-- Floating Elements -->
+        <div class="floating-elements">
+            <div class="ghana-balloons"></div>
+            <div class="peace-doves"></div>
+        </div>
+    </div>
+
+    <!-- Modal for Response -->
+    <div id="responseModal" class="modal">
+        <div class="modal-content">
+            <p id="modalMessage"></p>
+            <button onclick="closeModal()">Close</button>
+        </div>
+    </div>
+
+    <!-- Audio player (hidden, autoplay with user interaction) -->
+<audio id="bgMusic" loop preload="auto" style="display:none;">
+    {% if proposal.audio_file %}
+        <source src="{{ proposal.audio_file.url }}" type="audio/mpeg">
+    {% elif proposal.audio_url %}
+        <source src="{{ proposal.audio_url }}" type="audio/mpeg">
+    {% endif %}
+</audio>
+
+<script>
+    // Play music after first click (browser autoplay policies)
+    const music = document.getElementById('bgMusic');
+    
+    // If there's a source, set up play on interaction
+    if (music.querySelector('source') && music.querySelector('source').src) {
+        document.body.addEventListener('click', function playMusic() {
+            music.play().catch(e => console.log('Play failed:', e));
+            document.body.removeEventListener('click', playMusic);
+        }, { once: true });
+        
+        // Also try to play immediately (may be blocked)
+        music.play().catch(e => console.log('Autoplay prevented - will play after click'));
+    }
+</script>
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const music = document.getElementById('bgMusic');
+        if (!music) return;
+
+        // If there's no source, exit
+        const source = music.querySelector('source');
+        if (!source || !source.src) return;
+
+        // Attempt to play immediately (may be blocked)
+        music.play().catch(() => {
+            // If blocked, wait for first click
+            const playOnClick = function() {
+                music.play().catch(e => console.log('Still blocked:', e));
+                document.body.removeEventListener('click', playOnClick);
+            };
+            document.body.addEventListener('click', playOnClick, { once: true });
+        });
+    });
+</script>
+        <script>
+    const UNIQUE_ID = "{{ unique_id|default:'' }}";
+    const ANIMATION_STYLE = "{{ animation_style|default:'romantic' }}";
+        </script>
+        <script>
+            if (ANIMATION_STYLE === 'funny') {
+    // Add funny sound effects or animations
+    document.body.classList.add('funny-mode');
+} else if (ANIMATION_STYLE === 'patriotic') {
+    // Add more patriotic elements or music 
+    document.body.classList.add('patriotic-mode');
+} else if (ANIMATION_STYLE === 'traditional') {
+    // Add traditional Ghanaian music or symbols
+    document.body.classList.add('traditional-mode');
+} else {
+    // Default romantic style
+    document.body.classList.add('romantic-mode');   
+}
+        </script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="{% static 'js/fireworks.js' %}"></script>
+    <script src="{% static 'js/proposal.js' %}"></script>
+</body>
+</html>
